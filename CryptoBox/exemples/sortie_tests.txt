@@ -1,0 +1,41 @@
+test_multiple_de_la_longueur_ne_gagne_pas (test_cracker.TestBonusLongueurInconnue.test_multiple_de_la_longueur_ne_gagne_pas)
+Avec L = 3, la longueur 6 est aussi lisible mais 3 doit être retenue. ... ok
+test_plus_petite_longueur_lisible (test_cracker.TestBonusLongueurInconnue.test_plus_petite_longueur_lisible) ... ok
+test_ignore_ponctuation_et_espaces_du_chiffre (test_cracker.TestCasseurSurAutreTexte.test_ignore_ponctuation_et_espaces_du_chiffre) ... ok
+test_limite_texte_court_cle_longue (test_cracker.TestCasseurSurAutreTexte.test_limite_texte_court_cle_longue)
+Sur 422 lettres et une clé de 8 lettres (~52 lettres par colonne), la ... ok
+test_methode_du_tp_sur_texte_long (test_cracker.TestCasseurSurAutreTexte.test_methode_du_tp_sur_texte_long) ... ok
+test_bonus_texte_coherent (test_cracker.TestChallengesGroupe45.test_bonus_texte_coherent) ... ok
+test_challenge1_message_de_8_lettres (test_cracker.TestChallengesGroupe45.test_challenge1_message_de_8_lettres) ... ok
+test_challenge2_texte_coherent (test_cracker.TestChallengesGroupe45.test_challenge2_texte_coherent) ... ok
+test_bornes_invalides_inconnue (test_cracker.TestErreurs.test_bornes_invalides_inconnue) ... ok
+test_longueur_invalide (test_cracker.TestErreurs.test_longueur_invalide) ... ok
+test_longueur_superieure_au_texte (test_cracker.TestErreurs.test_longueur_superieure_au_texte) ... ok
+test_methode_inconnue (test_cracker.TestErreurs.test_methode_inconnue) ... ok
+test_texte_sans_lettres (test_cracker.TestErreurs.test_texte_sans_lettres) ... ok
+test_comptage (test_cracker.TestEtapesElementaires.test_comptage) ... ok
+test_decalage_positif_et_negatif (test_cracker.TestEtapesElementaires.test_decalage_positif_et_negatif) ... ok
+test_decoupage_en_colonnes (test_cracker.TestEtapesElementaires.test_decoupage_en_colonnes) ... ok
+test_decrypt_inverse_de_encrypt (test_vigenere.TestAllerRetour.test_decrypt_inverse_de_encrypt) ... ok
+test_longueur_et_ponctuation_preservees (test_vigenere.TestAllerRetour.test_longueur_et_ponctuation_preservees) ... ok
+test_cle_a_est_l_identite (test_vigenere.TestConventions.test_cle_a_est_l_identite) ... ok
+test_cle_en_minuscules_et_accentuee (test_vigenere.TestConventions.test_cle_en_minuscules_et_accentuee) ... ok
+test_cle_n_avance_que_sur_les_lettres (test_vigenere.TestConventions.test_cle_n_avance_que_sur_les_lettres) ... ok
+test_ligatures (test_vigenere.TestConventions.test_ligatures) ... ok
+test_non_alphabetiques_recopies (test_vigenere.TestConventions.test_non_alphabetiques_recopies) ... ok
+test_normalisation_accents_et_majuscules (test_vigenere.TestConventions.test_normalisation_accents_et_majuscules) ... ok
+test_retours_a_la_ligne_conserves (test_vigenere.TestConventions.test_retours_a_la_ligne_conserves) ... ok
+test_texte_accentue_chiffre_comme_texte_normalise (test_vigenere.TestConventions.test_texte_accentue_chiffre_comme_texte_normalise) ... ok
+test_wrap_modulo_26 (test_vigenere.TestConventions.test_wrap_modulo_26) ... ok
+test_cle_avec_chiffre_ou_espace (test_vigenere.TestErreurs.test_cle_avec_chiffre_ou_espace) ... ok
+test_cle_vide (test_vigenere.TestErreurs.test_cle_vide) ... ok
+test_letters_only (test_vigenere.TestErreurs.test_letters_only) ... ok
+test_texte_vide (test_vigenere.TestErreurs.test_texte_vide) ... ok
+test_cle_cle (test_vigenere.TestExemplesDuSujet.test_cle_cle) ... ok
+test_cle_tp (test_vigenere.TestExemplesDuSujet.test_cle_tp) ... ok
+test_dechiffrement_des_exemples (test_vigenere.TestExemplesDuSujet.test_dechiffrement_des_exemples) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.046s
+
+OK

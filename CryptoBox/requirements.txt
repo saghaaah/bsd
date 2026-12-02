@@ -1,0 +1,4 @@
+# CryptoBox n'utilise que la bibliothèque standard de Python (3.8 ou plus récent).
+# Aucune dépendance externe à installer.
+# (Optionnel) pytest peut remplacer unittest pour lancer les tests :
+ pytest>=7
