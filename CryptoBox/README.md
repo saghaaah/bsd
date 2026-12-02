@@ -174,11 +174,4 @@ Détails du challenge 2 : clés par colonne R, Y, R, M, R, G ; dans chaque colon
 
 Détails du bonus : seule la longueur 6 donne un texte lisible (47,5 % de mots courants, indice de coïncidence 0,084) ; les longueurs 2, 3, 4, 5, 7, 8, 9 et 10 donnent moins de 13 % et du charabia. Le texte déchiffré commence par « LE DESERT N'EST PAS VIDE, CONTRAIREMENT A CE QUE PENSENT CEUX QUI NE L'ONT JAMAIS TRAVERSE… ». La clé n'est pas une répétition d'une clé plus courte, donc 6 est bien la plus petite longueur.
 
-## 10. Pour la présentation orale (questions probables)
 
-- *Pourquoi Vigenère résiste-t-il à l'analyse de fréquence simple ?* Parce qu'une même lettre claire est chiffrée de L façons différentes, ce qui aplatit les fréquences (indice de coïncidence ≈ 0,04 au lieu de 0,074).
-- *Pourquoi découper en colonnes ?* Chaque colonne n'utilise qu'une lettre de clé, donc c'est un chiffre de César, cassable par fréquences.
-- *Pourquoi E ?* C'est la lettre la plus fréquente du français (~14,7 %).
-- *Que se passe-t-il si E n'est pas la plus fréquente ?* La lettre de clé de cette colonne est fausse (voir section 6) ; l'amélioration khi-deux corrige ce cas.
-- *Pourquoi la plus petite longueur ?* Les multiples de la bonne longueur marchent aussi (section 7).
-- *Comment sait-on que la clé est bonne ?* Le texte déchiffré est lisible et le rechiffrement redonne le texte d'origine.
