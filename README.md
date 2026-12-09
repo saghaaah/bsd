@@ -178,3 +178,4 @@ Le temps de la recherche dépend de la machine (de l'ordre de 0,2 à 0,4 seconde
 - **SHA-256 seul ne convient pas pour stocker des mots de passe.** Il est très rapide (c'est pourquoi le bonus est trouvé en une fraction de seconde) ; on utilise en pratique un sel et des fonctions volontairement lentes (bcrypt, scrypt, Argon2). Ici l'espace de recherche est minuscule (456 976 mots de passe possibles).
 - La comparaison de fichiers par empreinte prouve l'égalité de contenu, pas l'identité du nom, des dates ou des droits d'accès.
 - Seule la plateforme Python 3.13 sous Linux a été utilisée pour les tests ; le code n'utilise aucune fonctionnalité propre à un système.
+# bsd
