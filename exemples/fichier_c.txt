@@ -1,0 +1,2 @@
+CryptoBox - fichier de démonstration.
+Ligne 2 : contenu identique dans A et B!

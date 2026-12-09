@@ -1,0 +1,147 @@
+
++================================================================+
+|                           CRYPTOBOX                            |
+|            TP2 Vigenère | TP3 RSA jouet et SHA-256             |
++================================================================+
+  1. TP2 - Vigenère : chiffrer, déchiffrer, casser
+  2. TP3 - RSA jouet : clés, chiffrement, casse
+  3. TP3 - Empreintes SHA-256 : texte, fichiers, bonus
+  4. TP3 - Résoudre automatiquement les challenges du groupe 45
+  0. Quitter
++================================================================+
+Votre choix : 2
+
++================================================================+
+|                        TP3 - RSA JOUET                         |
+|        attention : non sécurisé, pédagogique seulement         |
++================================================================+
+  1. Générer une paire de clés (p, q, e)
+  2. Chiffrer un nombre
+  3. Déchiffrer un nombre
+  4. Chiffrer un mot (lettre par lettre)
+  5. Déchiffrer une suite de nombres en mot
+  6. Casser une clé publique (n, e)
+  0. Retour
++================================================================+
+Votre choix : 1
+
+--- Génération d'une paire de clés RSA jouet ---------------------
+p (nombre premier) : 5
+q (nombre premier) : 11
+e (exposant public) : 3
+
+--- Résultat -----------------------------------------------------
+  n = p x q = 5 x 11 = 55
+  phi(n) = (p - 1) x (q - 1) = 4 x 10 = 40
+  e = 3 est valide (premier avec phi(n))
+  d = 27, car e x d = 3 x 27 = 81 = 2 x 40 + 1
+[OK] Clé publique  (n, e) = (55, 3)
+[OK] Clé privée    (n, d) = (55, 27)
+
++================================================================+
+|                        TP3 - RSA JOUET                         |
+|        attention : non sécurisé, pédagogique seulement         |
++================================================================+
+  1. Générer une paire de clés (p, q, e)
+  2. Chiffrer un nombre
+  3. Déchiffrer un nombre
+  4. Chiffrer un mot (lettre par lettre)
+  5. Déchiffrer une suite de nombres en mot
+  6. Casser une clé publique (n, e)
+  0. Retour
++================================================================+
+Votre choix : 2
+
+--- Chiffrer un nombre : c = m^e mod n ---------------------------
+n (module) [55] : 
+e (exposant public) [3] : 
+Nombre m à chiffrer (0 <= m < n) : 9
+[OK] c = 9^3 mod 55 = 14
+
++================================================================+
+|                        TP3 - RSA JOUET                         |
+|        attention : non sécurisé, pédagogique seulement         |
++================================================================+
+  1. Générer une paire de clés (p, q, e)
+  2. Chiffrer un nombre
+  3. Déchiffrer un nombre
+  4. Chiffrer un mot (lettre par lettre)
+  5. Déchiffrer une suite de nombres en mot
+  6. Casser une clé publique (n, e)
+  0. Retour
++================================================================+
+Votre choix : 3
+
+--- Déchiffrer un nombre : m = c^d mod n -------------------------
+n (module) [55] : 
+d (exposant privé) [27] : 
+Nombre c à déchiffrer (0 <= c < n) : 14
+[OK] m = 14^27 mod 55 = 9
+
++================================================================+
+|                        TP3 - RSA JOUET                         |
+|        attention : non sécurisé, pédagogique seulement         |
++================================================================+
+  1. Générer une paire de clés (p, q, e)
+  2. Chiffrer un nombre
+  3. Déchiffrer un nombre
+  4. Chiffrer un mot (lettre par lettre)
+  5. Déchiffrer une suite de nombres en mot
+  6. Casser une clé publique (n, e)
+  0. Retour
++================================================================+
+Votre choix : 4
+
+--- Chiffrer un mot, lettre par lettre (A = 0 ... Z = 25) --------
+n (module) [55] : 
+e (exposant public) [3] : 
+Mot à chiffrer (lettres A-Z, sans espace) : BSD
+[OK] 3 lettres -> 3 nombres :
+  1 2 27
+
++================================================================+
+|                        TP3 - RSA JOUET                         |
+|        attention : non sécurisé, pédagogique seulement         |
++================================================================+
+  1. Générer une paire de clés (p, q, e)
+  2. Chiffrer un nombre
+  3. Déchiffrer un nombre
+  4. Chiffrer un mot (lettre par lettre)
+  5. Déchiffrer une suite de nombres en mot
+  6. Casser une clé publique (n, e)
+  0. Retour
++================================================================+
+Votre choix : 5
+
+--- Déchiffrer une suite de nombres en lettres -------------------
+n (module) [55] : 
+d (exposant privé) [27] : 
+Nombres séparés par des espaces : 1 2 27
+[OK] Mot obtenu : BSD
+
++================================================================+
+|                        TP3 - RSA JOUET                         |
+|        attention : non sécurisé, pédagogique seulement         |
++================================================================+
+  1. Générer une paire de clés (p, q, e)
+  2. Chiffrer un nombre
+  3. Déchiffrer un nombre
+  4. Chiffrer un mot (lettre par lettre)
+  5. Déchiffrer une suite de nombres en mot
+  6. Casser une clé publique (n, e)
+  0. Retour
++================================================================+
+Votre choix : 0
+
++================================================================+
+|                           CRYPTOBOX                            |
+|            TP2 Vigenère | TP3 RSA jouet et SHA-256             |
++================================================================+
+  1. TP2 - Vigenère : chiffrer, déchiffrer, casser
+  2. TP3 - RSA jouet : clés, chiffrement, casse
+  3. TP3 - Empreintes SHA-256 : texte, fichiers, bonus
+  4. TP3 - Résoudre automatiquement les challenges du groupe 45
+  0. Quitter
++================================================================+
+Votre choix : 0
+Au revoir.

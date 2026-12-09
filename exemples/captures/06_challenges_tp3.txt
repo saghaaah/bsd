@@ -1,0 +1,52 @@
+
+======================================================================
+FLAG 1 - RSA avec clé privée
+======================================================================
+Clé privée (n, d) = (7373, 5891) ; 8 nombres chiffrés
+     475 ^ 5891 mod 7373 = 16  ->  Q
+    2048 ^ 5891 mod 7373 =  2  ->  C
+     888 ^ 5891 mod 7373 = 25  ->  Z
+    6196 ^ 5891 mod 7373 =  8  ->  I
+    6196 ^ 5891 mod 7373 =  8  ->  I
+    6111 ^ 5891 mod 7373 =  7  ->  H
+    4592 ^ 5891 mod 7373 = 21  ->  V
+    1160 ^ 5891 mod 7373 =  9  ->  J
+Mot obtenu : QCZIIHVJ   (8 lettres)
+FLAG 1 : QCZIIHVJ   ou   BSD{QCZIIHVJ}
+
+======================================================================
+FLAG 2 - Casse de RSA avec la clé publique seulement
+======================================================================
+Clé publique (n, e) = (2987, 11)
+1) Factorisation de n par essais de diviseurs : n = 29 x 103
+2) p = 29, q = 103
+3) phi(n) = (29 - 1) x (103 - 1) = 2856
+4) d par essais successifs : d = 779  (contrôle : e x d mod phi = 1)
+5) Déchiffrement des 8 nombres avec (n, d) = (2987, 779) :
+     641 ^ 779 mod 2987 =  8  ->  I
+    2011 ^ 779 mod 2987 = 11  ->  L
+     914 ^ 779 mod 2987 =  3  ->  D
+     914 ^ 779 mod 2987 =  3  ->  D
+    1657 ^ 779 mod 2987 = 13  ->  N
+    1475 ^ 779 mod 2987 = 16  ->  Q
+    1848 ^ 779 mod 2987 = 15  ->  P
+     641 ^ 779 mod 2987 =  8  ->  I
+6) Conversion en lettres : ILDDNQPI
+Vérification (rechiffrement avec la clé publique) : True
+FLAG 2 : ILDDNQPI   ou   BSD{ILDDNQPI}
+
+======================================================================
+BONUS - Recherche exhaustive SHA-256 (4 majuscules)
+======================================================================
+Empreinte cible : 52eb1e686eae5bc3b2b29d34b96fbb886425cd9f2ae1b5b08c2709d3699ecd8c
+Recherche dans l'ordre AAAA, AAAB, AAAC ... ZZZZ
+Mot de passe trouvé : TZFI
+Essais : 350983 | temps d'exécution : 0.272 s
+FLAG BONUS : TZFI   ou   BSD{TZFI}
+
+======================================================================
+RÉCAPITULATIF TP3 - groupe 45
+======================================================================
+Flag RSA (clé privée)        : QCZIIHVJ
+Flag casse RSA (clé publique): ILDDNQPI
+Flag bonus (SHA-256)         : TZFI

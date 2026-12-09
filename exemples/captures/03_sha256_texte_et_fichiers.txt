@@ -1,0 +1,123 @@
+
++================================================================+
+|                           CRYPTOBOX                            |
+|            TP2 Vigenère | TP3 RSA jouet et SHA-256             |
++================================================================+
+  1. TP2 - Vigenère : chiffrer, déchiffrer, casser
+  2. TP3 - RSA jouet : clés, chiffrement, casse
+  3. TP3 - Empreintes SHA-256 : texte, fichiers, bonus
+  4. TP3 - Résoudre automatiquement les challenges du groupe 45
+  0. Quitter
++================================================================+
+Votre choix : 3
+
++================================================================+
+|                    TP3 - EMPREINTES SHA-256                    |
+|             hachage, intégrité des fichiers, bonus             |
++================================================================+
+  1. Empreinte d'un texte
+  2. Empreinte d'un fichier
+  3. Comparer deux fichiers
+  4. Bonus : rechercher un mot de passe (4 majuscules)
+  0. Retour
++================================================================+
+Votre choix : 1
+
+--- Empreinte SHA-256 d'un texte ---------------------------------
+Texte (Entrée seule = texte vide) : abc
+[OK] SHA-256 : ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+
++================================================================+
+|                    TP3 - EMPREINTES SHA-256                    |
+|             hachage, intégrité des fichiers, bonus             |
++================================================================+
+  1. Empreinte d'un texte
+  2. Empreinte d'un fichier
+  3. Comparer deux fichiers
+  4. Bonus : rechercher un mot de passe (4 majuscules)
+  0. Retour
++================================================================+
+Votre choix : 1
+
+--- Empreinte SHA-256 d'un texte ---------------------------------
+Texte (Entrée seule = texte vide) : 
+[OK] SHA-256 : e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
++================================================================+
+|                    TP3 - EMPREINTES SHA-256                    |
+|             hachage, intégrité des fichiers, bonus             |
++================================================================+
+  1. Empreinte d'un texte
+  2. Empreinte d'un fichier
+  3. Comparer deux fichiers
+  4. Bonus : rechercher un mot de passe (4 majuscules)
+  0. Retour
++================================================================+
+Votre choix : 1
+
+--- Empreinte SHA-256 d'un texte ---------------------------------
+Texte (Entrée seule = texte vide) : BSD
+[OK] SHA-256 : 49d9777da612e1f4e9269fa9f93ea324a66f9dcc7722ad812de124ef3f266d93
+
++================================================================+
+|                    TP3 - EMPREINTES SHA-256                    |
+|             hachage, intégrité des fichiers, bonus             |
++================================================================+
+  1. Empreinte d'un texte
+  2. Empreinte d'un fichier
+  3. Comparer deux fichiers
+  4. Bonus : rechercher un mot de passe (4 majuscules)
+  0. Retour
++================================================================+
+Votre choix : 3
+
+--- Comparaison de deux fichiers ---------------------------------
+Chemin du premier fichier : exemples/fichier_a.txt
+Chemin du second fichier : exemples/fichier_b.txt
+  exemples/fichier_a.txt : 757a47eee8af7b0b3e10f782f74ac2c9a6315f2746a54a2e39d656415656d8ef
+  exemples/fichier_b.txt : 757a47eee8af7b0b3e10f782f74ac2c9a6315f2746a54a2e39d656415656d8ef
+[OK] FICHIERS IDENTIQUES : même empreinte SHA-256.
+
++================================================================+
+|                    TP3 - EMPREINTES SHA-256                    |
+|             hachage, intégrité des fichiers, bonus             |
++================================================================+
+  1. Empreinte d'un texte
+  2. Empreinte d'un fichier
+  3. Comparer deux fichiers
+  4. Bonus : rechercher un mot de passe (4 majuscules)
+  0. Retour
++================================================================+
+Votre choix : 3
+
+--- Comparaison de deux fichiers ---------------------------------
+Chemin du premier fichier : exemples/fichier_a.txt
+Chemin du second fichier : exemples/fichier_c.txt
+  exemples/fichier_a.txt : 757a47eee8af7b0b3e10f782f74ac2c9a6315f2746a54a2e39d656415656d8ef
+  exemples/fichier_c.txt : 7bf1c157be0262b95f07d274d0421f6fe4b50a4848be35500ee5e60bb60e6605
+[!!] FICHIERS DIFFÉRENTS OU MODIFIÉS : les empreintes ne correspondent pas.
+
++================================================================+
+|                    TP3 - EMPREINTES SHA-256                    |
+|             hachage, intégrité des fichiers, bonus             |
++================================================================+
+  1. Empreinte d'un texte
+  2. Empreinte d'un fichier
+  3. Comparer deux fichiers
+  4. Bonus : rechercher un mot de passe (4 majuscules)
+  0. Retour
++================================================================+
+Votre choix : 0
+
++================================================================+
+|                           CRYPTOBOX                            |
+|            TP2 Vigenère | TP3 RSA jouet et SHA-256             |
++================================================================+
+  1. TP2 - Vigenère : chiffrer, déchiffrer, casser
+  2. TP3 - RSA jouet : clés, chiffrement, casse
+  3. TP3 - Empreintes SHA-256 : texte, fichiers, bonus
+  4. TP3 - Résoudre automatiquement les challenges du groupe 45
+  0. Quitter
++================================================================+
+Votre choix : 0
+Au revoir.

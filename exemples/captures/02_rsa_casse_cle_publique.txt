@@ -1,0 +1,64 @@
+
++================================================================+
+|                           CRYPTOBOX                            |
+|            TP2 Vigenère | TP3 RSA jouet et SHA-256             |
++================================================================+
+  1. TP2 - Vigenère : chiffrer, déchiffrer, casser
+  2. TP3 - RSA jouet : clés, chiffrement, casse
+  3. TP3 - Empreintes SHA-256 : texte, fichiers, bonus
+  4. TP3 - Résoudre automatiquement les challenges du groupe 45
+  0. Quitter
++================================================================+
+Votre choix : 2
+
++================================================================+
+|                        TP3 - RSA JOUET                         |
+|        attention : non sécurisé, pédagogique seulement         |
++================================================================+
+  1. Générer une paire de clés (p, q, e)
+  2. Chiffrer un nombre
+  3. Déchiffrer un nombre
+  4. Chiffrer un mot (lettre par lettre)
+  5. Déchiffrer une suite de nombres en mot
+  6. Casser une clé publique (n, e)
+  0. Retour
++================================================================+
+Votre choix : 6
+
+--- Casser RSA avec la clé publique seule (n, e) -----------------
+n (module public) : 2987
+e (exposant public) : 11
+  1) Factorisation par essais de diviseurs : n = 29 x 103
+  2) p = 29, q = 103
+  3) phi(n) = (29 - 1) x (103 - 1) = 2856
+  4) d trouvé par essais (1, 2, 3, ...) : d = 779
+[OK] Clé privée retrouvée : (n, d) = (2987, 779)
+Suite de nombres à déchiffrer (Entrée pour passer) : 641 2011 914 914 1657 1475 1848 641
+[OK] Mot obtenu : ILDDNQPI
+
++================================================================+
+|                        TP3 - RSA JOUET                         |
+|        attention : non sécurisé, pédagogique seulement         |
++================================================================+
+  1. Générer une paire de clés (p, q, e)
+  2. Chiffrer un nombre
+  3. Déchiffrer un nombre
+  4. Chiffrer un mot (lettre par lettre)
+  5. Déchiffrer une suite de nombres en mot
+  6. Casser une clé publique (n, e)
+  0. Retour
++================================================================+
+Votre choix : 0
+
++================================================================+
+|                           CRYPTOBOX                            |
+|            TP2 Vigenère | TP3 RSA jouet et SHA-256             |
++================================================================+
+  1. TP2 - Vigenère : chiffrer, déchiffrer, casser
+  2. TP3 - RSA jouet : clés, chiffrement, casse
+  3. TP3 - Empreintes SHA-256 : texte, fichiers, bonus
+  4. TP3 - Résoudre automatiquement les challenges du groupe 45
+  0. Quitter
++================================================================+
+Votre choix : 0
+Au revoir.

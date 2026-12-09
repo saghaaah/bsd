@@ -1,0 +1,93 @@
+test_multiple_de_la_longueur_ne_gagne_pas (test_cracker.TestBonusLongueurInconnue.test_multiple_de_la_longueur_ne_gagne_pas)
+Avec L = 3, la longueur 6 est aussi lisible mais 3 doit être retenue. ... ok
+test_plus_petite_longueur_lisible (test_cracker.TestBonusLongueurInconnue.test_plus_petite_longueur_lisible) ... ok
+test_ignore_ponctuation_et_espaces_du_chiffre (test_cracker.TestCasseurSurAutreTexte.test_ignore_ponctuation_et_espaces_du_chiffre) ... ok
+test_limite_texte_court_cle_longue (test_cracker.TestCasseurSurAutreTexte.test_limite_texte_court_cle_longue)
+Sur 422 lettres et une clé de 8 lettres (~52 lettres par colonne), la ... ok
+test_methode_du_tp_sur_texte_long (test_cracker.TestCasseurSurAutreTexte.test_methode_du_tp_sur_texte_long) ... ok
+test_bonus_texte_coherent (test_cracker.TestChallengesGroupe45.test_bonus_texte_coherent) ... ok
+test_challenge1_message_de_8_lettres (test_cracker.TestChallengesGroupe45.test_challenge1_message_de_8_lettres) ... ok
+test_challenge2_texte_coherent (test_cracker.TestChallengesGroupe45.test_challenge2_texte_coherent) ... ok
+test_bornes_invalides_inconnue (test_cracker.TestErreurs.test_bornes_invalides_inconnue) ... ok
+test_longueur_invalide (test_cracker.TestErreurs.test_longueur_invalide) ... ok
+test_longueur_superieure_au_texte (test_cracker.TestErreurs.test_longueur_superieure_au_texte) ... ok
+test_methode_inconnue (test_cracker.TestErreurs.test_methode_inconnue) ... ok
+test_texte_sans_lettres (test_cracker.TestErreurs.test_texte_sans_lettres) ... ok
+test_comptage (test_cracker.TestEtapesElementaires.test_comptage) ... ok
+test_decalage_positif_et_negatif (test_cracker.TestEtapesElementaires.test_decalage_positif_et_negatif) ... ok
+test_decoupage_en_colonnes (test_cracker.TestEtapesElementaires.test_decoupage_en_colonnes) ... ok
+test_accents_utf8 (test_hashing.TestEmpreintesDeTexte.test_accents_utf8) ... ok
+test_format_64_hexadecimaux (test_hashing.TestEmpreintesDeTexte.test_format_64_hexadecimaux) ... ok
+test_sensible_a_la_casse_et_aux_espaces (test_hashing.TestEmpreintesDeTexte.test_sensible_a_la_casse_et_aux_espaces) ... ok
+test_valeurs_imposees (test_hashing.TestEmpreintesDeTexte.test_valeurs_imposees) ... ok
+test_contenu_binaire_et_gros_fichier (test_hashing.TestFichiers.test_contenu_binaire_et_gros_fichier)
+Fichier de ~3 Mo (plus de 40 blocs) contenant tous les octets possibles. ... ok
+test_erreurs (test_hashing.TestFichiers.test_erreurs) ... ok
+test_fichier_correspond_au_texte (test_hashing.TestFichiers.test_fichier_correspond_au_texte) ... ok
+test_fichiers_differents_d_un_seul_octet (test_hashing.TestFichiers.test_fichiers_differents_d_un_seul_octet) ... ok
+test_fichiers_identiques (test_hashing.TestFichiers.test_fichiers_identiques) ... ok
+test_taille_de_bloc_sans_influence (test_hashing.TestFichiers.test_taille_de_bloc_sans_influence) ... ok
+test_aucun_resultat (test_hashing.TestRechercheExhaustive.test_aucun_resultat) ... ok
+test_autres_longueurs (test_hashing.TestRechercheExhaustive.test_autres_longueurs) ... ok
+test_empreinte_invalide (test_hashing.TestRechercheExhaustive.test_empreinte_invalide) ... ok
+test_majuscules_acceptees_dans_l_empreinte (test_hashing.TestRechercheExhaustive.test_majuscules_acceptees_dans_l_empreinte) ... ok
+test_ordre_aaaa_aaab_et_arret_immediat (test_hashing.TestRechercheExhaustive.test_ordre_aaaa_aaab_et_arret_immediat) ... ok
+test_trouve_un_mot_de_passe_connu (test_hashing.TestRechercheExhaustive.test_trouve_un_mot_de_passe_connu) ... ok
+test_factorisation (test_rsa.TestCasseRsa.test_factorisation) ... ok
+test_factorisation_refusee (test_rsa.TestCasseRsa.test_factorisation_refusee) ... ok
+test_retrouve_la_cle_privee (test_rsa.TestCasseRsa.test_retrouve_la_cle_privee) ... ok
+test_d_inverse_de_e (test_rsa.TestGenerationDesCles.test_d_inverse_de_e) ... ok
+test_e_valide_selon_le_sujet (test_rsa.TestGenerationDesCles.test_e_valide_selon_le_sujet) ... ok
+test_erreurs (test_rsa.TestGenerationDesCles.test_erreurs) ... ok
+test_primalite (test_rsa.TestGenerationDesCles.test_primalite) ... ok
+test_aller_retour_alphabet_complet (test_rsa.TestNombresEtMots.test_aller_retour_alphabet_complet) ... ok
+test_aller_retour_nombre (test_rsa.TestNombresEtMots.test_aller_retour_nombre) ... ok
+test_caracteres_refuses_avec_message_clair (test_rsa.TestNombresEtMots.test_caracteres_refuses_avec_message_clair) ... ok
+test_dechiffrement_hors_alphabet_refuse (test_rsa.TestNombresEtMots.test_dechiffrement_hors_alphabet_refuse) ... ok
+test_minuscules_et_accents_normalises (test_rsa.TestNombresEtMots.test_minuscules_et_accents_normalises) ... ok
+test_mot_de_8_lettres_donne_8_nombres (test_rsa.TestNombresEtMots.test_mot_de_8_lettres_donne_8_nombres) ... ok
+test_n_doit_depasser_25 (test_rsa.TestNombresEtMots.test_n_doit_depasser_25) ... ok
+test_nombre_hors_limites (test_rsa.TestNombresEtMots.test_nombre_hors_limites) ... ok
+test_parse_numbers (test_rsa.TestNombresEtMots.test_parse_numbers) ... ok
+test_arguments_invalides (test_rsa.TestPuissanceModulaire.test_arguments_invalides) ... ok
+test_comparaison_avec_calcul_exact (test_rsa.TestPuissanceModulaire.test_comparaison_avec_calcul_exact)
+Référence indépendante : (m ** e) % n avec de grands entiers Python. ... ok
+test_exemples (test_rsa.TestPuissanceModulaire.test_exemples) ... ok
+test_version_rapide_identique_sur_grand_exposant (test_rsa.TestPuissanceModulaire.test_version_rapide_identique_sur_grand_exposant) ... ok
+test_test1_p5_q11_e3 (test_rsa.TestTestsImposesParLeSujet.test_test1_p5_q11_e3) ... ok
+test_test2_p61_q53_e17 (test_rsa.TestTestsImposesParLeSujet.test_test2_p61_q53_e17) ... ok
+test_bonus_empreinte_du_mot_trouve (test_tp3_integration.TestChallengesTp3.test_bonus_empreinte_du_mot_trouve) ... ok
+test_flag1_mot_de_8_lettres_coherent (test_tp3_integration.TestChallengesTp3.test_flag1_mot_de_8_lettres_coherent) ... ok
+test_flag2_casse_et_rechiffrement (test_tp3_integration.TestChallengesTp3.test_flag2_casse_et_rechiffrement) ... ok
+test_solve_retourne_trois_flags (test_tp3_integration.TestChallengesTp3.test_solve_retourne_trois_flags) ... ok
+test_erreurs_ne_plantent_pas (test_tp3_integration.TestMenus.test_erreurs_ne_plantent_pas) ... ok
+test_fin_de_saisie_quitte_proprement (test_tp3_integration.TestMenus.test_fin_de_saisie_quitte_proprement) ... ok
+test_menu_rsa_casse (test_tp3_integration.TestMenus.test_menu_rsa_casse) ... ok
+test_menu_rsa_cles_et_mot (test_tp3_integration.TestMenus.test_menu_rsa_cles_et_mot) ... ok
+test_menu_sha256_texte_fichiers_et_bonus (test_tp3_integration.TestMenus.test_menu_sha256_texte_fichiers_et_bonus) ... ok
+test_non_regression_vigenere_dans_le_menu (test_tp3_integration.TestMenus.test_non_regression_vigenere_dans_le_menu)
+TP2 : chiffrer, déchiffrer et casser depuis le nouveau menu. ... ok
+test_options_en_ligne_de_commande (test_tp3_integration.TestMenus.test_options_en_ligne_de_commande) ... ok
+test_decrypt_inverse_de_encrypt (test_vigenere.TestAllerRetour.test_decrypt_inverse_de_encrypt) ... ok
+test_longueur_et_ponctuation_preservees (test_vigenere.TestAllerRetour.test_longueur_et_ponctuation_preservees) ... ok
+test_cle_a_est_l_identite (test_vigenere.TestConventions.test_cle_a_est_l_identite) ... ok
+test_cle_en_minuscules_et_accentuee (test_vigenere.TestConventions.test_cle_en_minuscules_et_accentuee) ... ok
+test_cle_n_avance_que_sur_les_lettres (test_vigenere.TestConventions.test_cle_n_avance_que_sur_les_lettres) ... ok
+test_ligatures (test_vigenere.TestConventions.test_ligatures) ... ok
+test_non_alphabetiques_recopies (test_vigenere.TestConventions.test_non_alphabetiques_recopies) ... ok
+test_normalisation_accents_et_majuscules (test_vigenere.TestConventions.test_normalisation_accents_et_majuscules) ... ok
+test_retours_a_la_ligne_conserves (test_vigenere.TestConventions.test_retours_a_la_ligne_conserves) ... ok
+test_texte_accentue_chiffre_comme_texte_normalise (test_vigenere.TestConventions.test_texte_accentue_chiffre_comme_texte_normalise) ... ok
+test_wrap_modulo_26 (test_vigenere.TestConventions.test_wrap_modulo_26) ... ok
+test_cle_avec_chiffre_ou_espace (test_vigenere.TestErreurs.test_cle_avec_chiffre_ou_espace) ... ok
+test_cle_vide (test_vigenere.TestErreurs.test_cle_vide) ... ok
+test_letters_only (test_vigenere.TestErreurs.test_letters_only) ... ok
+test_texte_vide (test_vigenere.TestErreurs.test_texte_vide) ... ok
+test_cle_cle (test_vigenere.TestExemplesDuSujet.test_cle_cle) ... ok
+test_cle_tp (test_vigenere.TestExemplesDuSujet.test_cle_tp) ... ok
+test_dechiffrement_des_exemples (test_vigenere.TestExemplesDuSujet.test_dechiffrement_des_exemples) ... ok
+
+----------------------------------------------------------------------
+Ran 83 tests in 1.674s
+
+OK

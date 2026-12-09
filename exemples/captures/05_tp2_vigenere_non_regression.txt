@@ -1,0 +1,80 @@
+
++================================================================+
+|                           CRYPTOBOX                            |
+|            TP2 Vigenère | TP3 RSA jouet et SHA-256             |
++================================================================+
+  1. TP2 - Vigenère : chiffrer, déchiffrer, casser
+  2. TP3 - RSA jouet : clés, chiffrement, casse
+  3. TP3 - Empreintes SHA-256 : texte, fichiers, bonus
+  4. TP3 - Résoudre automatiquement les challenges du groupe 45
+  0. Quitter
++================================================================+
+Votre choix : 1
+
++================================================================+
+|                         TP2 - VIGENERE                         |
+|                  chiffrer, déchiffrer, casser                  |
++================================================================+
+  1. Chiffrer un texte
+  2. Déchiffrer un texte avec une clé
+  3. Casser Vigenère (longueur de clé connue)
+  4. Casser Vigenère (longueur de clé inconnue)
+  5. Résoudre les challenges du groupe 45 (TP2)
+  0. Retour
++================================================================+
+Votre choix : 1
+Texte à chiffrer - chemin d'un fichier (Entrée pour saisir le texte) : 
+Saisissez le texte, terminez par une ligne vide :
+ATTAQUE A L'AUBE
+
+Clé : CLE
+
+Texte chiffré :
+CEXCBYG L P'CFFG
+
++================================================================+
+|                         TP2 - VIGENERE                         |
+|                  chiffrer, déchiffrer, casser                  |
++================================================================+
+  1. Chiffrer un texte
+  2. Déchiffrer un texte avec une clé
+  3. Casser Vigenère (longueur de clé connue)
+  4. Casser Vigenère (longueur de clé inconnue)
+  5. Résoudre les challenges du groupe 45 (TP2)
+  0. Retour
++================================================================+
+Votre choix : 2
+Texte à déchiffrer - chemin d'un fichier (Entrée pour saisir le texte) : 
+Saisissez le texte, terminez par une ligne vide :
+CEXCBYG L P'CFFG
+
+Clé : CLE
+
+Texte déchiffré :
+ATTAQUE A L'AUBE
+
++================================================================+
+|                         TP2 - VIGENERE                         |
+|                  chiffrer, déchiffrer, casser                  |
++================================================================+
+  1. Chiffrer un texte
+  2. Déchiffrer un texte avec une clé
+  3. Casser Vigenère (longueur de clé connue)
+  4. Casser Vigenère (longueur de clé inconnue)
+  5. Résoudre les challenges du groupe 45 (TP2)
+  0. Retour
++================================================================+
+Votre choix : 0
+
++================================================================+
+|                           CRYPTOBOX                            |
+|            TP2 Vigenère | TP3 RSA jouet et SHA-256             |
++================================================================+
+  1. TP2 - Vigenère : chiffrer, déchiffrer, casser
+  2. TP3 - RSA jouet : clés, chiffrement, casse
+  3. TP3 - Empreintes SHA-256 : texte, fichiers, bonus
+  4. TP3 - Résoudre automatiquement les challenges du groupe 45
+  0. Quitter
++================================================================+
+Votre choix : 0
+Au revoir.

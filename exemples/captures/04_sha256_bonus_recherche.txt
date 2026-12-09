@@ -1,0 +1,62 @@
+
++================================================================+
+|                           CRYPTOBOX                            |
+|            TP2 Vigenère | TP3 RSA jouet et SHA-256             |
++================================================================+
+  1. TP2 - Vigenère : chiffrer, déchiffrer, casser
+  2. TP3 - RSA jouet : clés, chiffrement, casse
+  3. TP3 - Empreintes SHA-256 : texte, fichiers, bonus
+  4. TP3 - Résoudre automatiquement les challenges du groupe 45
+  0. Quitter
++================================================================+
+Votre choix : 3
+
++================================================================+
+|                    TP3 - EMPREINTES SHA-256                    |
+|             hachage, intégrité des fichiers, bonus             |
++================================================================+
+  1. Empreinte d'un texte
+  2. Empreinte d'un fichier
+  3. Comparer deux fichiers
+  4. Bonus : rechercher un mot de passe (4 majuscules)
+  0. Retour
++================================================================+
+Votre choix : 4
+
+--- Bonus : recherche exhaustive d'un mot de passe (4 majuscules) ---
+Empreinte cible SHA-256 [52eb1e686eae5bc3b2b29d34b96fbb886425cd9f2ae1b5b08c2709d3699ecd8c] : 
+  Essai de AAAA, AAAB, AAAC ... jusqu'à ZZZZ (arrêt à la première correspondance)
+  ... 50000 essais (dernier candidat : CVZB)
+  ... 100000 essais (dernier candidat : FRYD)
+  ... 150000 essais (dernier candidat : INXF)
+  ... 200000 essais (dernier candidat : LJWH)
+  ... 250000 essais (dernier candidat : OFVJ)
+  ... 300000 essais (dernier candidat : RBUL)
+  ... 350000 essais (dernier candidat : TXTN)
+[OK] Mot de passe trouvé : TZFI
+  Essais : 350983 | temps d'exécution : 0.224 s
+
++================================================================+
+|                    TP3 - EMPREINTES SHA-256                    |
+|             hachage, intégrité des fichiers, bonus             |
++================================================================+
+  1. Empreinte d'un texte
+  2. Empreinte d'un fichier
+  3. Comparer deux fichiers
+  4. Bonus : rechercher un mot de passe (4 majuscules)
+  0. Retour
++================================================================+
+Votre choix : 0
+
++================================================================+
+|                           CRYPTOBOX                            |
+|            TP2 Vigenère | TP3 RSA jouet et SHA-256             |
++================================================================+
+  1. TP2 - Vigenère : chiffrer, déchiffrer, casser
+  2. TP3 - RSA jouet : clés, chiffrement, casse
+  3. TP3 - Empreintes SHA-256 : texte, fichiers, bonus
+  4. TP3 - Résoudre automatiquement les challenges du groupe 45
+  0. Quitter
++================================================================+
+Votre choix : 0
+Au revoir.
