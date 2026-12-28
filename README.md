@@ -1,181 +1,300 @@
-# CryptoBox — TP3 · RSA jouet et empreintes SHA-256
+# CryptoBox
 
-Groupe 45 · Outil en Python (bibliothèque standard uniquement). Le TP3 **étend** le CryptoBox des TP précédents : le TP2 (Vigenère) reste entièrement disponible. L'ancien README du TP2 est conservé dans [`README_TP2.md`](README_TP2.md).
-
-## 1. Présentation de CryptoBox
-
-CryptoBox est un outil de cryptographie en terminal, écrit « à la main » pour comprendre les algorithmes :
-
-| TP | Contenu |
-|---|---|
-| TP2 | chiffrement/déchiffrement de Vigenère, casseur fréquentiel, bonus longueur de clé inconnue |
-| **TP3** | **RSA jouet** (clés, chiffrement de nombres et de mots, casse avec la clé publique) et **empreintes SHA-256** (texte, fichier, comparaison de fichiers, recherche exhaustive d'un mot de passe) |
-
-Aucun outil externe n'a servi à résoudre les challenges : les trois flags du TP3 sont recalculés à chaque exécution par les fonctions du projet et ne sont écrits nulle part dans le code.
-
-## 2. Objectif du TP3
-
-1. Coder RSA à la main (génération de clés, puissance modulaire, chiffrement lettre par lettre) sans bibliothèque RSA ni `pow(a, b, n)`.
-2. Calculer des empreintes SHA-256 avec `hashlib` : d'un texte, d'un fichier, et comparer deux fichiers.
-3. Résoudre trois challenges du groupe 45 avec ces outils : un message RSA avec clé privée, un message RSA à casser avec la clé publique seule, et (bonus) un mot de passe à retrouver depuis son empreinte.
-
-## 3. Fonctionnalités
-
-**Partie A · RSA jouet** (`rsa.py`, menu « TP3 - RSA jouet »)
-
-- Générer une paire de clés à partir de `p`, `q`, `e` : `n = p × q`, `φ(n) = (p−1)(q−1)`, vérification de `e`, recherche de `d` ; p et q doivent être premiers et différents.
-- Puissance modulaire manuelle (`power_mod`), plus une version optimisée facultative (`power_mod_fast`).
-- Chiffrer / déchiffrer un nombre (`0 ≤ m < n`, sinon message d'erreur explicite).
-- Chiffrer un mot lettre par lettre (A = 0 … Z = 25 ; un mot de 8 lettres donne 8 nombres) et déchiffrer une suite de nombres en lettres. `n` doit être supérieur à 25. Les lettres sont mises en majuscules, accents retirés ; **tout autre caractère, espace compris, est refusé avec un message clair** (le sujet ne définit pas de code pour l'espace).
-- Casser une clé publique `(n, e)` : factorisation, `φ(n)`, `d`.
-
-**Partie B · SHA-256** (`hashing.py`, menu « TP3 - Empreintes SHA-256 »)
-
-- Empreinte d'un texte (le texte vide est accepté).
-- Empreinte d'un fichier, lu en binaire par blocs de 64 Kio (le fichier n'est jamais chargé entièrement en mémoire).
-- Comparaison de deux fichiers : « FICHIERS IDENTIQUES » ou « FICHIERS DIFFÉRENTS OU MODIFIÉS ».
-- Bonus : recherche exhaustive d'un mot de passe de 4 majuscules (AAAA → ZZZZ) avec affichage du mot trouvé et du temps d'exécution.
-
-**Interface** : le menu existant en terminal a été conservé (même style) et organisé en sections ; le TP2 est le sous-menu n°1, le TP3 occupe les sous-menus 2 et 3, et l'option 4 résout directement les challenges du groupe 45. Chaque champ propose, quand c'est possible, une valeur par défaut (Entrée pour l'accepter) : après avoir généré une paire de clés, les écrans de chiffrement reprennent automatiquement `n`, `e` et `d`. Les erreurs de saisie affichent `[ERREUR] ...` et ne font pas planter le programme. Le choix d'une interface en terminal plutôt que graphique est volontaire : c'était le design du CryptoBox existant.
-
-## 4. Organisation des fichiers et architecture
-
-```
-CryptoBox/
-├── main.py              point d'entrée : menu principal et options --challenges / --challenges-tp3
-├── ui.py                éléments d'interface partagés (cadres, saisies, boucle de menu, erreurs)
-├── menu_tp2.py          sous-menu TP2 (Vigenère) — actions déplacées depuis l'ancien main.py
-├── menu_rsa.py          sous-menu TP3 · RSA jouet (mémorise la dernière paire de clés)
-├── menu_hash.py         sous-menu TP3 · SHA-256, fichiers, bonus
-├── rsa.py               TP3 · logique RSA (aucune saisie/affichage)
-├── hashing.py           TP3 · logique SHA-256 et recherche exhaustive (aucune saisie/affichage)
-├── challenges_tp3.py    TP3 · résolution des 3 challenges du groupe 45
-├── vigenere.py          TP2 · chiffrement/déchiffrement de Vigenère            (inchangé)
-├── cracker.py           TP2 · casseur fréquentiel et bonus                     (inchangé)
-├── readability.py       TP2 · indicateurs de lisibilité du français            (inchangé)
-├── challenges.py        TP2 · challenges du groupe 45                          (inchangé)
-├── utils.py             normalisation du texte, alphabet                       (inchangé)
-├── data/                textes chiffrés du TP2
-├── tests/               83 tests automatiques (TP2 + TP3)
-├── exemples/            sorties réelles, captures, petits fichiers de démonstration
-├── README.md            ce fichier
-├── README_TP2.md        archive du README du TP2
-└── requirements.txt
-```
-
-Principe d'architecture : la **logique** (`rsa.py`, `hashing.py`, `vigenere.py`, `cracker.py`) ne fait ni `input()` ni `print()` ; les **menus** (`menu_*.py`) s'occupent de l'interaction ; `main.py` les assemble. Les modules du TP2 n'ont pas été modifiés : seul l'ancien `main.py` a été découpé (ses fonctions vivent maintenant dans `menu_tp2.py` et `ui.py`, avec le même comportement).
-
-## 5. Prérequis et dépendances
-
-- Python **3.8 ou plus récent** (développé et testé avec Python 3.13 ; les versions plus anciennes n'ont pas été essayées).
-- **Aucune dépendance externe** : seulement la bibliothèque standard (`hashlib`, `itertools`, `time`, `unittest`...). `requirements.txt` ne liste que `pytest`, facultatif.
-
-## 6. Installation et lancement
+## Point d'entrée unique
 
 ```bash
-unzip CryptoBox.zip && cd CryptoBox     # décompresser et entrer dans le dossier
-
-python main.py                          # menu interactif
-python main.py --challenges-tp3         # résout directement les 3 challenges du TP3
-python main.py --challenges             # challenges du TP2 (Vigenère)
-python -m unittest discover -s tests -v # lance les 83 tests
+python cryptobox.py                # menu interactif
+python cryptobox.py challenges     # challenges Vigenère (groupe 45)
+python cryptobox.py interro        # partie 3 (nécessite requirements-partie3.txt)
+python cryptobox.py caesar-enc BONJOUR 3   # aussi : sub-*, trans-*, caesar-brute
+python cryptobox.py test           # auto-tests César, substitution, transposition
+python -m unittest discover -s tests       # tests Vigenère
 ```
 
-Sous Windows ou macOS, remplacer `python` par `python3` ou `py` si besoin. Trois petits fichiers de démonstration (`exemples/fichier_a.txt`, `fichier_b.txt` identiques, `fichier_c.txt` modifié) permettent d'essayer la comparaison de fichiers.
+La bibliothèque standard suffit, sauf pour la partie 3 (`opencv-python`, `numpy`).
 
-## 7. Fonctionnement du RSA jouet
+# TP2 · Challenge 1 · Déchiffrer avec Vigenère
 
-On choisit deux nombres premiers `p` et `q` et un exposant `e`.
+Groupe 45 · Outil en Python (bibliothèque standard uniquement), continuation de CryptoBox.
 
-- `n = p × q` (le module) et `φ(n) = (p − 1)(q − 1)`.
-- `e` doit être premier avec `φ(n)`.
-- `d` est l'inverse de `e` modulo `φ(n)` : `(e × d) mod φ(n) = 1`.
-- **Clé publique** `(n, e)`, **clé privée** `(n, d)`.
-- Chiffrement : `c = m^e mod n`. Déchiffrement : `m = c^d mod n`.
+## 1. Présentation
 
-Pourquoi ça marche : `e × d = 1 + k × φ(n)`, donc `c^d = m^(e·d) = m × (m^φ(n))^k ≡ m (mod n)` d'après le théorème d'Euler (pour `m` premier avec `n` ; la propriété reste vraie pour tout `m` quand `n` est le produit de deux premiers distincts).
+CryptoBox est un petit outil en terminal qui :
 
-Exemple du sujet, `p = 5, q = 11, e = 3` : `n = 55`, `φ = 4 × 10 = 40`, `d = 27` (car `3 × 27 = 81 = 2 × 40 + 1`). Chiffrer 9 : `9³ = 729 = 13 × 55 + 14`, donc `c = 14`. Déchiffrer 14 : `14²⁷ mod 55 = 9`.
+1. **chiffre** et **déchiffre** avec l'algorithme de Vigenère (partie A) ;
+2. **retrouve automatiquement la clé** d'un texte français chiffré lorsque la longueur de la clé est connue (partie B) ;
+3. **essaie les longueurs 2 à 10** quand cette longueur est inconnue, et désigne la plus petite qui donne un texte lisible (bonus).
 
-**Mots** : chaque lettre devient son rang (A = 0 … Z = 25) puis est chiffrée **séparément**. `BSD` = (1, 18, 3) devient `1 2 27` avec `n = 55, e = 3`. C'est pourquoi `n` doit dépasser 25 : sinon deux lettres auraient la même valeur modulo `n` et le déchiffrement serait ambigu.
+Tout est codé à la main : aucune bibliothèque de cryptographie, aucun outil externe n'a servi à résoudre les challenges. Les flags ne sont **écrits nulle part dans le code** : ils sont recalculés à chaque exécution.
 
-## 8. Algorithme de puissance modulaire
+## 2. Prérequis et installation
 
-Version imposée par le sujet (`power_mod`) :
+- Python **3.8 ou plus récent** (testé avec Python 3.13). Vérification : `python --version` (ou `python3 --version`).
+- Aucune dépendance : `requirements.txt` ne liste que `pytest` en option.
+
+```bash
+# 1. Décompresser l'archive, puis entrer dans le dossier
+unzip CryptoBox.zip
+cd CryptoBox
+
+# 2. (Facultatif) environnement virtuel
+python -m venv .venv
+source .venv/bin/activate          # Windows : .venv\Scripts\activate
+
+# 3. (Facultatif) installer pytest, inutile pour lancer les tests avec unittest
+pip install -r requirements.txt
+```
+
+## 3. Lancer le programme
+
+```bash
+python main.py                 # menu interactif
+python main.py --challenges    # résout directement les challenges du groupe 45
+python -m unittest discover -s tests -v    # lance les 34 tests automatiques
+```
+
+(Sous Windows ou macOS, remplacer `python` par `python3` ou `py` si besoin.)
+
+Menu :
 
 ```
-r = 1
-répéter e fois :  r = (r × m) mod n
-retourner r
+ 1. Chiffrer un texte
+ 2. Déchiffrer un texte avec une clé
+ 3. Casser Vigenère (longueur de clé connue)
+ 4. Casser Vigenère (longueur de clé inconnue)
+ 5. Résoudre automatiquement les challenges du groupe 45
+ 6. Identifier le coupable (partie 3, interro)
+ 7. Quitter
 ```
 
-À chaque tour on réduit modulo `n`, donc `r` reste toujours plus petit que `n` : on ne manipule jamais le nombre gigantesque `m^e`. Le coût est de `e` multiplications (5 891 pour `d = 5891` : instantané).
+Pour les options 1 à 4, on peut soit donner le chemin d'un fichier (par ex. `data/challenge2.txt`), soit appuyer sur Entrée et saisir son propre texte (terminé par une ligne vide). Les erreurs (clé vide, clé avec des chiffres, texte vide, longueur incorrecte, fichier introuvable) affichent un message et ne font pas planter le programme.
 
-Optimisation facultative (`power_mod_fast`) : « carré-multiplication ». On lit l'exposant en binaire ; à chaque bit on met la base au carré et, si le bit vaut 1, on multiplie le résultat par la base. Il suffit alors d'environ `log₂(e)` étapes. Elle n'utilise que `*`, `%` et `>>` (pas de `pow`) et les tests vérifient qu'elle donne exactement les mêmes résultats que la version du sujet. **Les menus et les challenges utilisent la version imposée.**
+## 4. Organisation des fichiers
 
-## 9. Calcul de d
+| Fichier | Rôle |
+|---|---|
+| `main.py` | Menu en terminal et option `--challenges`. Aucune logique de calcul. |
+| `vigenere.py` | **Partie A** : `vigenere_encrypt`, `vigenere_decrypt`, validation de la clé. |
+| `cracker.py` | **Partie B et bonus** : `crack_vigenere`, `crack_unknown_length`, rapport détaillé. |
+| `readability.py` | Indicateurs statistiques de lisibilité (aide à la comparaison du bonus). |
+| `utils.py` | Normalisation du texte (majuscules, accents), extraction des lettres, fréquences du français. |
+| `challenges.py` | Résolution des 3 challenges du groupe 45 à partir des fonctions ci-dessus. |
+| `data/challenge2.txt`, `data/bonus.txt` | Les deux textes chiffrés du sujet. |
+| `tests/test_vigenere.py` | Tests de la partie A (exemples du sujet, conventions, erreurs). |
+| `tests/test_cracker.py` | Tests de la partie B, du bonus et des challenges. |
+| `tests/sample_french.py` | Texte français original servant à tester le casseur sur *un autre texte*. |
+| `exemples/` | Sorties réelles du terminal (challenges et tests). |
 
-Méthode du sujet : essayer `d = 1, 2, 3, …` jusqu'à `(e × d) mod φ(n) = 1` (`find_private_exponent`). Avant cela, on vérifie que `e` est valide : `1 < e < φ(n)` et **aucun entier de 2 à e ne divise à la fois `e` et `φ(n)`** (donc `e` et `φ(n)` n'ont pas de diviseur commun autre que 1). Si `e` est valide, un inverse existe forcément dans `[1, φ(n) − 1]` : la recherche s'arrête. On obtient le plus petit `d` positif ; tout `d + k·φ(n)` fonctionnerait aussi.
+## 5. Partie A — Vigenère
 
-Exemple, `e = 17`, `φ = 3120` (clés de 61 et 53) : le premier `d` qui convient est `2753` (`17 × 2753 = 46801 = 15 × 3120 + 1`).
+On numérote les lettres A = 0, B = 1, …, Z = 25. Avec `P` la lettre claire, `K` la lettre de clé et `C` la lettre chiffrée, tout se calcule **modulo 26** :
 
-## 10. Explication de SHA-256
+```
+Chiffrement   : C = (P + K) mod 26
+Déchiffrement : P = (C − K) mod 26
+```
 
-SHA-256 est une fonction de hachage : elle transforme n'importe quel contenu en une empreinte de **256 bits** (64 caractères hexadécimaux). Principe : le contenu est complété (un bit 1, des zéros, puis sa longueur sur 64 bits) pour former des blocs de 512 bits ; chaque bloc passe dans une fonction de compression de 64 tours qui met à jour un état de huit mots de 32 bits ; l'état final est l'empreinte. Propriétés utiles ici :
+La clé est répétée cycliquement. Conventions du sujet, toutes implémentées dans `vigenere.py` :
 
-- **déterministe** : même contenu, même empreinte ;
-- **effet avalanche** : un seul octet modifié change complètement l'empreinte (voir `fichier_a.txt` / `fichier_c.txt`, qui ne diffèrent que d'un caractère) ;
-- **à sens unique** : on ne retrouve pas le contenu depuis l'empreinte, on peut seulement essayer des candidats ;
-- ce n'est **pas** du chiffrement : il n'y a pas de clé et rien à « déchiffrer ».
+- texte en majuscules, accents retirés (`Clé à l'école` → `CLE A L'ECOLE`) ;
+- espaces, chiffres et ponctuation recopiés tels quels ;
+- **la clé n'avance que sur les lettres** (un compteur `key_position` n'est incrémenté que si le caractère est une lettre).
 
-Le projet utilise `hashlib.sha256` (autorisé par le sujet) ; un texte est encodé en UTF-8 avant le hachage.
+Exemple : clé `CLE`, texte `ATTAQUE A L'AUBE`.
 
-## 11. Comparaison de fichiers
+| Texte | A | T | T | A | Q | U | E | | A | | L | ' | A | U | B | E |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clé | C | L | E | C | L | E | C | | L | | E | | C | L | E | C |
+| Résultat | C | E | X | C | B | Y | G | | L | | P | ' | C | F | F | G |
 
-`compare_files` calcule l'empreinte SHA-256 des deux fichiers (lus par blocs de 64 Kio, en mode binaire, donc valable pour tout type de fichier et sans charger le fichier en mémoire) puis compare les deux empreintes : égales → « FICHIERS IDENTIQUES » ; différentes → « FICHIERS DIFFÉRENTS OU MODIFIÉS ». Un seul octet de différence suffit à changer l'empreinte. Deux fichiers différents avec la même empreinte (collision) sont théoriquement possibles mais, pour SHA-256, aucune n'est connue : en pratique, empreintes égales signifie contenus identiques.
+Les espaces et l'apostrophe ne consomment pas de lettre de clé. Résultat : `CEXCBYG L P'CFFG`, comme dans le sujet.
 
-## 12. Recherche exhaustive du bonus
+## 6. Partie B — Casseur fréquentiel (méthode imposée par le TP)
 
-Le mot de passe a exactement 4 lettres majuscules : il y a `26⁴ = 456 976` possibilités. `bruteforce_sha256` teste les candidats dans l'ordre **AAAA, AAAB, AAAC, …, AAAZ, AABA, …, ZZZZ** (la dernière lettre varie le plus vite). Pour chacun : génération du mot, calcul du SHA-256, comparaison avec l'empreinte cible ; arrêt à la première correspondance. Le programme affiche le mot trouvé, le nombre d'essais et le temps d'exécution. Les tests vérifient l'ordre (AAAA = 1ᵉʳ essai, AAAB = 2ᵉ, AABA = 27ᵉ, BAAA = 17 577ᵉ) et le cas « aucun résultat ».
+`crack_vigenere(ciphertext, key_length)` suit exactement les étapes de l'énoncé :
 
-## 13. Résultats des tests obligatoires
+1. **Garder uniquement les lettres** du texte chiffré (`letters_only`).
+2. **Découper en L colonnes** : colonne 1 = lettres 1, 1+L, 1+2L… ; colonne 2 = lettres 2, 2+L… (en Python : `letters[i::L]`). Chaque colonne a été chiffrée par **une seule** lettre de clé, donc c'est un simple chiffre de César.
+3. **Compter les lettres** de chaque colonne.
+4. **Repérer la plus fréquente.**
+5. **La supposer égale à un E chiffré** (E est la lettre la plus fréquente en français, ~14,7 %).
+6. **Décalage = lettre − E** (modulo 26 : si négatif, on ajoute 26) ; ce décalage est le rang de la lettre de clé (A = 0, B = 1…).
+7. **Assembler** les L lettres de clé.
+8. **Déchiffrer** avec `vigenere_decrypt` de la partie A et vérifier que le texte est lisible.
 
-Obtenus par `python -m unittest discover -s tests -v` : **83 tests, tous réussis** (sortie complète : `exemples/sortie_tests.txt`).
+Exemple tiré du challenge 2, colonne 1 : la lettre la plus fréquente est `V` (72 fois sur 389) ; décalage = V − E = 21 − 4 = 17 → lettre de clé `R`.
 
-| Test imposé | Attendu | Résultat |
+`print_crack_report` affiche, pour chaque colonne, les fréquences des 26 lettres, la lettre dominante, le décalage, la lettre de clé, puis la clé finale et le texte déchiffré (voir `exemples/sortie_challenges.txt`).
+
+Le casseur ne dépend pas du texte du sujet : il est testé sur un texte français original (`tests/sample_french.py`) avec 6 clés différentes, de 3 à 8 lettres, et sur un texte contenant du bruit (retours à la ligne, ponctuation).
+
+### Limites de l'hypothèse « la lettre la plus fréquente est E »
+
+- C'est une **statistique**, pas une certitude. Elle suppose que la colonne est un échantillon représentatif du français. Or une colonne ne contient qu'environ 1/L des lettres du texte : avec 450 mots (≈ 2 300 lettres) et L = 6, il reste ≈ 390 lettres par colonne, ce qui suffit largement ; avec un texte court ou une clé longue, ce n'est plus vrai.
+- Quand l'échantillon est petit, **S, A, I, N, T ou R** peuvent devancer E, ou lui être égales (en cas d'égalité, le code garde la première lettre dans l'ordre alphabétique et l'affiche). **Une seule colonne fausse** rend la clé fausse et le texte illisible une lettre sur L.
+- Le texte peut être atypique (lipogramme, vocabulaire technique, nombreux noms propres, texte très court) et fausser les fréquences.
+- L'hypothèse suppose un texte en français : dans une autre langue, la lettre la plus fréquente n'est pas forcément E.
+- La longueur de clé doit être la bonne (ou un multiple de la bonne) ; avec une mauvaise longueur, les colonnes mélangent plusieurs décalages et les fréquences sont plates.
+
+**Illustration reproductible** (test `test_limite_texte_court_cle_longue`) : sur 422 lettres du texte d'exemple chiffrées avec la clé `AMANDINE` (≈ 52 lettres par colonne), la méthode du TP trouve `WMANDIJU` (3 lettres fausses sur 8), alors que l'amélioration ci-dessous retrouve `AMANDINE`.
+
+### Amélioration (hors TP) : méthode du khi-deux
+
+Pour être clairement distinguée de la méthode imposée, elle est sélectionnée uniquement avec `method="chi2"` (option 2 dans le menu). Pour chaque colonne, on teste les 26 décalages et on garde celui dont les fréquences se rapprochent le plus de celles du français (distance du khi-deux sur les 26 lettres, pas seulement sur E). Elle est moins sensible au hasard d'un petit échantillon.
+
+**Pour les textes du groupe 45, cette amélioration n'était pas nécessaire** : la méthode du TP trouve directement des textes parfaitement lisibles, et le khi-deux donne exactement les mêmes clés (il sert de contre-vérification indépendante).
+
+## 7. Bonus — longueur de clé inconnue
+
+`crack_unknown_length(ciphertext, min_length=2, max_length=10)` :
+
+1. pour chaque L de 2 à 10, appelle `crack_vigenere` (clé candidate + déchiffrement) ;
+2. affiche pour chaque L la clé, un **aperçu du texte** déchiffré et des indicateurs ;
+3. retient la **plus petite longueur** qui donne un texte lisible, comme demandé.
+
+Pourquoi « la plus petite » : si la vraie clé a 3 lettres, une clé de 6 lettres (la même répétée deux fois) déchiffre aussi correctement. Les multiples de la bonne longueur marchent donc toujours ; il faut garder le plus petit.
+
+**Indicateur de lisibilité (`readability.py`)** : part des mots appartenant à une liste de mots français très courants (≈ 40 à 60 % pour du français, moins de 15 % pour un texte mal déchiffré), indice de coïncidence (≈ 0,074 en français, ≈ 0,038 pour du hasard) et distance du khi-deux. **Il s'agit d'une aide, pas d'une preuve** : seule la lecture de l'aperçu confirme qu'un texte est lisible, et un texte très court ou atypique peut tromper l'indicateur. Le seuil (30 % de mots courants) est un choix pratique.
+
+## 8. Tests réalisés (34 tests, tous réussis)
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+| Test | Résultat attendu |
+|---|---|
+| Clé `CLE`, `ATTAQUE A L'AUBE` | `CEXCBYG L P'CFFG` |
+| Clé `TP`, `LA CLE, 14H` | `EP VAX, 14W` |
+| Déchiffrement inverse des deux exemples | textes d'origine |
+| Accents/majuscules, ligatures, clé qui n'avance que sur les lettres, non-lettres recopiées, modulo 26 | conformes à l'énoncé |
+| Clé vide, clé avec chiffre/espace, texte vide, longueur de clé 0 ou > texte, texte sans lettres, méthode inconnue, bornes invalides | `ValueError` |
+| Casseur sur un autre texte français (6 clés différentes) | clé et texte retrouvés |
+| Limite du casseur (texte court, clé de 8 lettres) | méthode du TP échoue, khi-deux réussit |
+| Bonus sur un texte connu (clés `SOLEIL` et `CLE`) | plus petite longueur retenue (6, puis 3) |
+| Challenges 1, 2 et bonus | clé recalculée, rechiffrement = texte d'origine, texte lisible |
+
+Sortie complète : `exemples/sortie_tests.txt`.
+
+## 9. Résultats des challenges du groupe 45 (vérifiés)
+
+Obtenus par `python main.py --challenges` (sortie complète : `exemples/sortie_challenges.txt`). Pour chaque résultat, le texte clair a été **rechiffré avec la clé trouvée** et on retrouve exactement le texte chiffré d'origine ; les deux textes déchiffrés sont du français lisible.
+
+| Question | Méthode | Réponse |
 |---|---|---|
-| RSA `p=5, q=11, e=3` | n = 55, φ = 40, d = 27 | réussi |
-| Chiffrer 9 / déchiffrer 14 | 14 / 9 | réussi |
-| Chiffrer `BSD` | `1 2 27` | réussi |
-| RSA `p=61, q=53, e=17` | n = 3233, d = 2753 | réussi |
-| Chiffrer 65 | 2790 | réussi |
-| SHA-256 de `abc` | `ba7816bf…0015ad` | réussi |
-| SHA-256 du texte vide | `e3b0c442…b855` | réussi |
-| SHA-256 de `BSD` | `49d9777d…266d93` | réussi |
+| Flag Vigenère (clé `DVTAJ`, message `KQJQTJRY`) | `vigenere_decrypt` | **`HVQQKGWF`** (`BSD{HVQQKGWF}`) |
+| Flag casseur (L = 6) | `crack_vigenere`, méthode du TP | **`RYRMRG`** (`BSD{RYRMRG}`) |
+| Bonus (L inconnue) | `crack_unknown_length` | **`UMYTDG`**, longueur **6** (`BSD{UMYTDG}`) |
 
-Tests complémentaires : puissance modulaire manuelle comparée à `(m ** e) % n` (référence exacte) et à la version rapide ; validité de `e` ; refus de p/q non premiers ; nombres hors limites ; mots refusés (espace, chiffre, vide) ; `n ≤ 25` refusé ; aller-retour sur tout l'alphabet ; hachage d'un fichier binaire de 3 Mo comparé à `hashlib` sur le contenu entier ; fichiers identiques / différents d'un seul octet ; fichier introuvable ou dossier ; ordre et arrêt de la recherche exhaustive ; **non-régression du TP2** (`python main.py` lancé réellement : chiffrer, déchiffrer et casser du Vigenère depuis le nouveau menu, plus les 34 tests d'origine) ; erreurs de saisie qui ne plantent pas le programme.
+Détails du challenge 2 : clés par colonne R, Y, R, M, R, G ; dans chaque colonne la lettre dominante (V, C, V, Q, V, K) apparaît 16 à 21 % du temps et devance largement la deuxième (≈ 9 à 12 %). Le texte déchiffré commence par « UNE ENTREPRISE QUI CONSERVE DES DONNEES PERSONNELLES… ».
 
-**Captures** : `exemples/captures/` contient 6 sessions réelles de `python main.py` (fichiers `.txt` avec les saisies) et leur rendu en image `.png`. Ce ne sont pas des captures d'écran du système : ce sont les transcriptions d'une vraie exécution dans un pseudo-terminal, dessinées ensuite en image. Pour votre rendu, vous pouvez refaire de vraies captures d'écran en lançant les mêmes commandes.
+Détails du bonus : seule la longueur 6 donne un texte lisible (47,5 % de mots courants, indice de coïncidence 0,084) ; les longueurs 2, 3, 4, 5, 7, 8, 9 et 10 donnent moins de 13 % et du charabia. Le texte déchiffré commence par « LE DESERT N'EST PAS VIDE, CONTRAIREMENT A CE QUE PENSENT CEUX QUI NE L'ONT JAMAIS TRAVERSE… ». La clé n'est pas une répétition d'une clé plus courte, donc 6 est bien la plus petite longueur.
 
-## 14. Les trois flags du groupe 45
+## 10. Pour la présentation orale (questions probables)
 
-Obtenus par `python main.py --challenges-tp3` (sortie complète : `exemples/captures/06_challenges_tp3.txt`), et vérifiés : le mot du flag 2 rechiffré avec la clé publique redonne exactement les nombres du sujet ; l'empreinte du mot de passe du bonus est bien l'empreinte cible.
+- *Pourquoi Vigenère résiste-t-il à l'analyse de fréquence simple ?* Parce qu'une même lettre claire est chiffrée de L façons différentes, ce qui aplatit les fréquences (indice de coïncidence ≈ 0,04 au lieu de 0,074).
+- *Pourquoi découper en colonnes ?* Chaque colonne n'utilise qu'une lettre de clé, donc c'est un chiffre de César, cassable par fréquences.
+- *Pourquoi E ?* C'est la lettre la plus fréquente du français (~14,7 %).
+- *Que se passe-t-il si E n'est pas la plus fréquente ?* La lettre de clé de cette colonne est fausse (voir section 6) ; l'amélioration khi-deux corrige ce cas.
+- *Pourquoi la plus petite longueur ?* Les multiples de la bonne longueur marchent aussi (section 7).
+- *Comment sait-on que la clé est bonne ?* Le texte déchiffré est lisible et le rechiffrement redonne le texte d'origine.
 
-| Challenge | Méthode | Réponse |
+## Partie 3 — L'interro a fuité : identification biométrique et déchiffrement Vigenère
+
+Équipe 45. La trace retrouvée sur la clé USB est comparée à 49 empreintes, puis la clé du coupable déchiffre le message volé.
+
+### Exécution
+
+```bash
+pip install -r requirements-partie3.txt
+python cryptobox.py interro
+python cryptobox.py interro --annoter annotee.png   # bonus
+```
+
+Options : `--trace`, `--empreintes` (dossier de PNG nommés d'après la clé), `--message`.
+
+### Organisation
+
+| Fichier | Rôle |
+|---|---|
+| `partie3_interro/biometrie.py` | score imposé, classement, seuil, annotation |
+| `partie3_interro/dechiffrement.py` | Vigenère et extraction du code |
+| `partie3_interro/cli.py` | commande `interro` |
+| `partie3_interro/donnees/` | trace, empreintes, message chiffré |
+
+### Méthode et seuil
+
+Images en niveaux de gris, réduites de moitié. Le centre de la trace est recherché dans chaque empreinte (`TM_CCOEFF_NORMED`) pour des angles de -60° à +60° par pas de 3°. **Seuil : 0,60** (imposé). Au-dessus, on a le coupable ; si aucun score ne le dépasse, la réponse est `INCONNU`.
+
+### Résultat
+
+- Coupable : **CITRON**, score **0,7813** (deuxième : ROMARIN, 0,3625)
+- Message déchiffré : « LE VRAI SUJET EST SI BIEN CACHE QUE JE L'AI PERDU MOI MEME. LE CODE EST EPINARD. »
+- Code : **EPINARD**
+
+### Les pièges
+
+- **Faux jumeau** : une empreinte très ressemblante obtient un score élevé, mais plus bas que celui du vrai doigt. Il faut donc comparer toutes les empreintes et garder le maximum, sans s'arrêter à la première qui paraît proche.
+- **Faux doigt** : la trace n'appartient à personne. Le premier du classement existe toujours, c'est pourquoi le seuil est nécessaire.
+
+**Pour notre trace**, aucun des deux cas n'apparaît : CITRON dépasse nettement le seuil et aucun autre score n'atteint 0,37. L'écart de 0,42 avec le deuxième ne laisse pas d'ambiguïté.
+
+### Bonus : où la trace a été prise
+
+![Empreinte CITRON annotée](partie3_interro/empreinte_coupable_annotee.png)
+
+Rouge : zone comparée (centre de la trace). Bleu : emprise estimée de la trace entière.
+
+### Tous les scores
+
+| Rang | Clé | Score |
 |---|---|---|
-| Flag RSA (`n = 7373`, `d = 5891`) | déchiffrement des 8 nombres avec la clé privée | **`QCZIIHVJ`** (`BSD{QCZIIHVJ}`) |
-| Flag casse RSA (`n = 2987`, `e = 11`) | `n = 29 × 103`, `φ = 2856`, `d = 779`, déchiffrement | **`ILDDNQPI`** (`BSD{ILDDNQPI}`) |
-| Bonus (empreinte `52eb1e68…ecd8c`) | recherche exhaustive AAAA → ZZZZ | **`TZFI`** (`BSD{TZFI}`), trouvé au 350 983ᵉ essai |
-
-Le temps de la recherche dépend de la machine (de l'ordre de 0,2 à 0,4 seconde pour nos exécutions).
-
-## 15. Limites et précautions
-
-- **Ce RSA n'est pas sécurisé et ne doit jamais protéger de vraies données.** Avec `n = 2987`, la factorisation prend un instant (c'est précisément le flag 2) ; un vrai RSA utilise des modules de 2048 bits ou plus, impossibles à factoriser.
-- **Chiffrer lettre par lettre est une simple substitution** : une même lettre donne toujours le même nombre (les deux `I` de `ILDDNQPI` donnent `641`). Il est donc cassable par analyse de fréquences, même sans factoriser `n`. De plus il n'y a que 26 messages possibles par lettre : un attaquant peut chiffrer les 26 lettres avec la clé publique et comparer.
-- Un vrai RSA utilise un **remplissage aléatoire (padding)** et des bibliothèques éprouvées ; on ne code jamais soi-même la cryptographie en production (principe vu en cours).
-- Le `d` retrouvé est le plus petit inverse ; la recherche par essais successifs est volontairement naïve (coût proportionnel à `φ(n)`).
-- **SHA-256 seul ne convient pas pour stocker des mots de passe.** Il est très rapide (c'est pourquoi le bonus est trouvé en une fraction de seconde) ; on utilise en pratique un sel et des fonctions volontairement lentes (bcrypt, scrypt, Argon2). Ici l'espace de recherche est minuscule (456 976 mots de passe possibles).
-- La comparaison de fichiers par empreinte prouve l'égalité de contenu, pas l'identité du nom, des dates ou des droits d'accès.
-- Seule la plateforme Python 3.13 sous Linux a été utilisée pour les tests ; le code n'utilise aucune fonctionnalité propre à un système.
-# bsd
+| 1 | CITRON | 0.7813 |
+| 2 | ROMARIN (carnet) | 0.3625 |
+| 3 | LAVANDE | 0.3438 |
+| 4 | MELEZE (carnet) | 0.3393 |
+| 5 | BASILIC | 0.3376 |
+| 6 | LILAS | 0.3312 |
+| 7 | CERISIER | 0.3276 |
+| 8 | PIVOINE | 0.3272 |
+| 9 | BAMBOU | 0.3078 |
+| 10 | MENTHE | 0.3077 |
+| 11 | TULIPE (carnet) | 0.3012 |
+| 12 | PECHER | 0.2996 |
+| 13 | MIMOSA | 0.2988 |
+| 14 | PEUPLIER | 0.2971 |
+| 15 | BOULEAU | 0.2937 |
+| 16 | FUSAIN | 0.2900 |
+| 17 | POIVRIER | 0.2876 |
+| 18 | MUSCADE | 0.2845 |
+| 19 | CUMIN | 0.2841 |
+| 20 | ACACIA (carnet) | 0.2791 |
+| 21 | CHENE | 0.2755 |
+| 22 | ANIS | 0.2753 |
+| 23 | TILLEUL | 0.2753 |
+| 24 | PLATANE | 0.2709 |
+| 25 | PIMENT | 0.2706 |
+| 26 | HETRE | 0.2701 |
+| 27 | GLYCINE | 0.2695 |
+| 28 | CYPRES | 0.2686 |
+| 29 | SAFRAN | 0.2624 |
+| 30 | GINGEMBRE | 0.2623 |
+| 31 | CORIANDRE | 0.2612 |
+| 32 | ORCHIDEE | 0.2595 |
+| 33 | SEQUOIA | 0.2594 |
+| 34 | MYRTILLE | 0.2552 |
+| 35 | TAMARIN | 0.2528 |
+| 36 | SAPIN | 0.2510 |
+| 37 | ORANGER | 0.2503 |
+| 38 | CANNELLE | 0.2462 |
+| 39 | FRAMBOISE | 0.2452 |
+| 40 | AMANDE | 0.2450 |
+| 41 | NOYER | 0.2431 |
+| 42 | ERABLE | 0.2429 |
+| 43 | FIGUIER (carnet) | 0.2387 |
+| 44 | COTON | 0.2386 |
+| 45 | NOISETTE | 0.2376 |
+| 46 | VANILLE | 0.2375 |
+| 47 | EBENE | 0.2364 |
+| 48 | OLIVIER | 0.2321 |
+| 49 | JASMIN | 0.2302 |
